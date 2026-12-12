@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610mm" height="457mm" viewBox="0 0 610 457">
+<polygon points="160.000,263.000 160.000,263.000 163.000,263.000 163.000,243.462 160.000,243.462 160.000,223.923 163.000,223.923 163.000,204.385 160.000,204.385 160.000,184.846 163.000,184.846 163.000,165.308 160.000,165.308 160.000,145.769 163.000,145.769 163.000,126.231 160.000,126.231 160.000,106.692 163.000,106.692 163.000,87.154 160.000,87.154 160.000,67.615 163.000,67.615 163.000,48.077 160.000,48.077 160.000,28.538 163.000,28.538 163.000,9.000 160.000,9.000 160.000,9.000 142.889,9.000 142.889,6.000 125.778,6.000 125.778,9.000 108.667,9.000 108.667,6.000 91.556,6.000 91.556,9.000 74.444,9.000 74.444,6.000 57.333,6.000 57.333,9.000 40.222,9.000 40.222,6.000 23.111,6.000 23.111,9.000 6.000,9.000 6.000,263.000 23.111,263.000 23.111,266.000 40.222,266.000 40.222,263.000 57.333,263.000 57.333,266.000 74.444,266.000 74.444,263.000 91.556,263.000 91.556,266.000 108.667,266.000 108.667,263.000 125.778,263.000 125.778,266.000 142.889,266.000 142.889,263.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="123.000" y="73.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="73.000" y="73.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="23.000" y="73.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="64.500" cy="247.500" r="1.350" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="64.500" cy="189.500" r="1.350" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="15.500" cy="247.500" r="1.350" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="15.500" cy="189.500" r="1.350" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="64.500" cy="157.500" r="1.350" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="64.500" cy="99.500" r="1.350" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="15.500" cy="157.500" r="1.350" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="15.500" cy="99.500" r="1.350" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<text x="84.5" y="136.0" font-size="6" font-family="sans-serif" text-anchor="middle" fill="#0000FF">BOTTOM (front edge on the RIGHT)</text>
+<polygon points="169.000,323.000 186.000,323.000 186.000,326.000 206.000,326.000 206.000,323.000 236.000,323.000 236.000,326.000 256.000,326.000 256.000,323.000 286.000,323.000 286.000,326.000 306.000,326.000 306.000,323.000 323.000,323.000 323.000,9.000 306.000,9.000 306.000,6.000 286.000,6.000 286.000,9.000 256.000,9.000 256.000,6.000 236.000,6.000 236.000,9.000 206.000,9.000 206.000,6.000 186.000,6.000 186.000,9.000 169.000,9.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="196.000" y="154.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="276.000" y="154.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="196.000" y="116.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="276.000" y="116.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="196.000" y="206.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="276.000" y="206.000" width="20.000" height="3.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="246.000" cy="246.000" r="10.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="246.000" cy="101.000" r="10.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<text x="246.0" y="166.0" font-size="6" font-family="sans-serif" text-anchor="middle" fill="#0000FF">DIVIDER</text>
+<polygon points="332.000,160.000 519.000,160.000 519.000,133.000 522.000,133.000 522.000,113.000 519.000,113.000 519.000,53.000 522.000,53.000 522.000,33.000 519.000,33.000 519.000,6.000 332.000,6.000 332.000,33.000 329.000,33.000 329.000,53.000 332.000,53.000 332.000,113.000 329.000,113.000 329.000,133.000 332.000,133.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="362.000" y="101.000" width="27.000" height="27.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="420.000" y="101.000" width="27.000" height="27.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<rect x="478.000" y="101.000" width="27.000" height="27.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="350.000" cy="129.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="350.000" cy="87.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="392.000" cy="129.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="392.000" cy="87.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="408.000" cy="129.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="408.000" cy="87.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="450.000" cy="129.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="450.000" cy="87.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="466.000" cy="129.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="466.000" cy="87.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="508.000" cy="129.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="508.000" cy="87.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="346.000" cy="102.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<circle cx="512.000" cy="102.000" r="1.700" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<text x="425.5" y="83.0" font-size="6" font-family="sans-serif" text-anchor="middle" fill="#0000FF">GATE SHELF (front edge at bottom)</text>
+<polygon points="483.000,233.000 483.000,169.000 456.000,169.000 456.000,166.000 436.000,166.000 436.000,169.000 376.000,169.000 376.000,166.000 356.000,166.000 356.000,169.000 329.000,169.000 329.000,233.000 356.000,233.000 356.000,236.000 376.000,236.000 376.000,233.000 436.000,233.000 436.000,236.000 456.000,236.000 456.000,233.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<text x="406.0" y="201.0" font-size="6" font-family="sans-serif" text-anchor="middle" fill="#0000FF">CAMERA SHELF (front edge right)</text>
+<polygon points="483.000,309.000 483.000,245.000 456.000,245.000 456.000,242.000 436.000,242.000 436.000,245.000 376.000,245.000 376.000,242.000 356.000,242.000 356.000,245.000 329.000,245.000 329.000,309.000 356.000,309.000 356.000,312.000 376.000,312.000 376.000,309.000 436.000,309.000 436.000,312.000 456.000,312.000 456.000,309.000" fill="none" stroke="#FF0000" stroke-width="0.1"/>
+<text x="406.0" y="277.0" font-size="6" font-family="sans-serif" text-anchor="middle" fill="#0000FF">SPEAKER SHELF (front edge right)</text>
+</svg>
