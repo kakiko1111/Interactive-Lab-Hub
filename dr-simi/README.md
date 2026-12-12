@@ -2,7 +2,7 @@
 
 **Interactive Devices, Fall 2026 · Cornell Tech · Final Project**
 
-Team: Jacey (cc) Hu (fabrication: 3D printing, laser cutting, mechanism), Gabriela (software), Edmond Kong (hardware assembly)
+Team: Jacey Hu (fabrication: 3D printing, laser cutting, mechanism), Gabriela (software (screen, mic)), Edmond Kong (hardware assembly, laser cutting)
 
 ![Classmates trying Dr. Simi at the final demo session](media/demo_session.jpg)
 
