@@ -2,11 +2,21 @@
 
 **Interactive Devices, Fall 2026 · Cornell Tech · Final Project**
 
-Team: Jacey Hu (fabrication: 3D printing, laser cutting, mechanism), Gabriela (software (screen, mic)), Edmond Kong (hardware assembly, laser cutting)
+**Team:** Jacey Hu (fabrication: 3D printing, laser cutting, mechanism) · Gabriela (software: screen, mic) · Edmond Kong (hardware assembly, laser cutting)
 
 ![Classmates trying Dr. Simi at the final demo session](media/demo_session.jpg)
 
-Dr. Simi is a tabletop pill dispenser. A caregiver loads up to three kinds of pills, sets a schedule, and at the right time Dr. Simi releases exactly one pill per dose from the right compartment into a tray at the front. A touchscreen shows what to take and when.
+Dr. Simi is a tabletop pill dispenser. A caregiver loads up to three kinds of pills and sets a schedule. At dose time Dr. Simi reminds the user, releases exactly one pill per dose from the right compartment into a tray at the front, and asks the user to look at the camera to confirm the dose.
+
+| | |
+|---|---|
+| **Pills** | 3 compartments, one servo-driven gate each |
+| **Dose** | One pill per gate cycle, guaranteed by the mechanism |
+| **Interface** | 5" touchscreen, camera check, speaker, 2 buttons |
+| **Brain** | Raspberry Pi 5 + PCA9685 servo driver |
+| **Body** | Laser-cut cardboard box, PLA printed gates, funnel and tray |
+
+▶ **Videos:** [screen UI](media/demo_screen_ui.mp4) · [user testing](media/demo_user_testing.mp4) · [taking a pill](media/demo_take_pill.mp4) · [touchscreen](media/demo_touchscreen.mp4) · [first gate test](media/first_gate_test.mp4) (all in [§5](#5-video))
 
 ---
 
@@ -30,13 +40,15 @@ Missed or doubled doses are common, especially for older adults and people manag
 | Date | Milestone |
 |---|---|
 | Nov 9 | Concept submitted (two-person interaction device, later refined into a pill dispenser) |
-| Nov 27 to 29 | First 3D-printed test gate, servo mount and bottom plate fixes |
-| Nov 30 | First gate dispensing with code; funnel, tray and spacers printed |
-| Dec 1 to 6 | Two more gates printed and assembled, laser-cut cardboard box, screen, three-gate demo code |
-| Dec 7 | Prototype shown to professor |
-| Dec 7 to 12 | Pill jamming fixes, servo calibration, final assembly and documentation |
+| Nov 25 | Parametric CAD for all printed parts (`dr_simi_parts.scad`) and first laser-cut box files |
+| Nov 27 to 29 | First test gate printed; found the servo-fit problems; reprinted bottom plate v3 and disc v2 |
+| Nov 30 | First gate turning under code; funnel, tray and spacers printed |
+| Dec 1 | Final gate plates (servo mount v6), funnel reprint, laser box v2 |
+| Dec 1 to 6 | Two more gates assembled, cardboard box cut, screen mounted, three-gate demo code |
+| Dec 7 | Prototype shown to the professor and tested by classmates at the demo session; block test pills printed |
+| Dec 7 to 12 | Jam fixes (looser assembly, shake code), servo calibration, documentation |
 
-> TODO: adjust dates to match your team's actual record
+Dates come from our photo and video timestamps and file dates.
 
 ### Parts
 
@@ -46,12 +58,15 @@ Missed or doubled doses are common, especially for older adults and people manag
 | PCA9685 16-channel servo driver (HAT/bonnet) | 1 | I2C address `0x40` |
 | Miuzei MS18 micro servo (SG90-type, 9 g) | 3 | One per gate |
 | Hosyond 5" IPS MIPI DSI touchscreen, 800×480 | 1 | Pi 5 needs the 22-pin to 15-pin FFC cable |
-| Camera, speaker, 2 buttons, APDS-9960 sensor | 1 each | Planned for the front panel. TODO: mark which were used |
+| Camera | 1 | Dose check ("look at the camera") |
+| Speaker | 1 | Behind the front grille |
+| Push buttons | 2 | Front panel, right side |
+| APDS-9960 sensor | 1 | Planned as a pill-drop sensor, **not used** in the final build |
 | PLA filament | ~400 g | Bambu Lab X1 Carbon / X2D at the MakerLAB |
 | 2 to 3 mm cardboard (prototype box) | 3 sheets 24×18 in | Final version planned in 3 mm plywood or acrylic |
 | 3 mm clear acrylic | 190×130 mm | Pill viewing window |
 | M3×30 screws + nuts | 16 | 4 per gate, 2 for the funnel |
-| Test pills | ~30 | Tic Tac mints, later 13.0×7.8×5.2 mm block pills (see §3.8) |
+| Test pills | ~30 | Tic Tac mints (block pills tried too, see §3.8) |
 
 ### Fall-back plan
 - **One gate instead of three.** Every gate is identical, so the demo works with a single gate (`demo_one_gate.py`).
@@ -67,9 +82,22 @@ Missed or doubled doses are common, especially for older adults and people manag
 |---|---|
 | ![Front of Dr. Simi: three gates and tubes at the top, screen in the middle, tray at the bottom](media/front.jpg) | ![The three yellow gates on the gate shelf, funnel and tray below](media/gates_in_box.jpg) |
 
-Front panel, top to bottom: the three gates and pill tubes behind the clear window, the touchscreen, and the blue pill tray. The round hole at the top right is for the camera, the dot grid is the speaker grille, and the two round holes on the right hold the buttons.
+Front panel, top to bottom: the three gates and pill tubes behind the clear window, the touchscreen, and the blue pill tray. The camera sits in the round hole at the top right, the speaker is behind the dot grille, and the two buttons are on the right.
 
 ### How it works
+
+```
+   tube (one kind of pill)
+        │
+   ┌────▼────┐   LOAD: pocket under the tube, one pill falls in
+   │  disc   │   servo turns 90°
+   └────┬────┘   DROP: pocket over the exit hole, pill falls out
+        │
+   funnel (shared by all 3 gates)
+        │
+   tray at the front of the box
+```
+
 1. Each of the three **gates** holds one kind of pill in a vertical **tube**.
 2. Inside each gate, a servo turns a **disc** that has a single pill-sized pocket.
 3. At the **LOAD** angle, the pocket sits under the tube and exactly one pill drops in.
@@ -78,16 +106,16 @@ Front panel, top to bottom: the three gates and pill tubes behind the clear wind
 6. The **schedule** (which gate, how many pills, when) runs on the Pi. The touchscreen shows the next dose.
 
 ### Interaction
-- Load pills by pulling a tube out through the top panel, filling it, and sliding it back in.
-- At dose time, Dr. Simi dispenses automatically and tells the user to take their medication.
-- For the demo, a command menu lets anyone dispense on demand: `0`, `1`, `2` for one pill from a gate, `1x3` for three pills, `s` for the timed schedule demo.
+- **Refill:** pull a tube out through the top panel, fill it, and slide it back in.
+- **Dose time:** Dr. Simi dispenses, the screen and speaker remind the user, and the user takes the pill from the tray.
+- **Demo mode:** a command menu lets anyone dispense on demand: `0`, `1`, `2` for one pill from a gate, `1x3` for three pills, `s` for the timed schedule demo.
 
 ### Screen
-At dose time the screen greets the user by name, shows which pill to take and how many (for example "Omega-3 × 1"), and asks them to look at the camera so Dr. Simi can check that the dose was taken. A "Snooze 5 min" button pushes the reminder back. See the [screen UI video](media/demo_screen_ui.mp4).
+At dose time the screen greets the user by name, shows which pill to take and how many (for example "Omega-3 × 1"), and asks them to look at the camera so Dr. Simi can check that the dose was taken. A "Snooze 5 min" button pushes the reminder back.
 
 ![Dose screen: "Hi Jacey", Omega-3 × 1, "Checking... look at the camera", Snooze 5 min](media/demo_screen_ui_thumb.jpg)
 
-> TODO (Gabriela): add the rest of the app flow (setup / schedule screens) if needed
+> TODO (Gabriela): add the rest of the app flow (setup / schedule screens)
 
 ---
 
@@ -98,8 +126,6 @@ At dose time the screen greets the user by name, shows which pill to take and ho
 | ![All printed parts from dr_simi_parts.scad](fabrication/preview/printed_parts.png) | ![Cutaway of the box with gates, funnel and tray](fabrication/preview/box_cutaway.png) |
 
 ![Three gates assembled in the CAD model](fabrication/preview/gates_assembled.png)
-
-![Fitting the gates and tubes into the cardboard box](media/assembly.jpg)
 
 ### 3.1 Mechanism concept
 We chose a rotary-disc gate over a spring or auger because it guarantees one pill per cycle with a single cheap servo and no sensors. Each gate is a stack of three 50×50 mm plates plus the disc:
@@ -118,14 +144,26 @@ We chose a rotary-disc gate over a spring or auger because it guarantees one pil
 | Funnel came loose from the bed mid-print | Thin rim, tall part, small contact area | Inner and outer 8 mm brim plus tree supports |
 | Horn would not fit in the disc | Horn recess printed facing down, so its ceiling was a messy bridge and the first layer squeezed the opening | Disc v2: printed recess-up, +0.2 mm clearance per side |
 
+| Disc v1: messy horn recess | Reprinted bottom plate v3 and disc v2 (black) |
+|---|---|
+| ![First disc with a rough, bridged horn recess](media/disc_horn_recess_v1.jpg) | ![Black bottom plate v3 with the long slot and disc v2, next to the yellow v1 parts](media/bottom_v3_disc_v2.jpg) |
+
 ### 3.3 Fitting the real servo
 The design assumed SG90 numbers. The MS18 we bought fit the mount but not the stack:
 - **The top of the servo is keyhole-shaped**, not round, so it hit the bottom plate's 9 mm hole. We tried 13 mm, then changed it to a 21.5 mm long slot that clears both bumps (bottom plate v3).
 - **The servo was taller than assumed**, so the disc sat above plate B's posts and plate A could not be screwed down. We tested with a 1 mm spacer plus an M3 nut, measured the right leg height (11 mm), and reprinted the mount (servo mount v6).
 
+| The servo lifts plate B off the mount legs | Side view |
+|---|---|
+| ![Servo mount and bottom plate held up: the servo body pushes the plates apart](media/servo_too_tall.jpg) | ![Same stack from the side](media/servo_too_tall_2.jpg) |
+
 ### 3.4 Electronics and control
 - Our first script drove the servo from GPIO18, but nothing moved: the servo was plugged into a **PCA9685 servo driver**. `i2cdetect -y 1` showed `0x40`, and we switched to Adafruit ServoKit.
 - The SSH session dropped twice while servos were moving, likely the Pi browning out. We move one servo at a time and release each one after use.
+
+[![First gate turning under code](media/first_gate_test_thumb.jpg)](media/first_gate_test.mp4)
+
+*First gate test, Nov 30: the disc turning from LOAD to DROP (click to play).*
 
 ### 3.5 Per-servo calibration
 Three "identical" servos behaved differently:
@@ -140,21 +178,35 @@ So we moved all angles into one file, `dr_simi_config.py`, and wrote `calibrate.
 - The screen window was changed from a flush cut of the whole glass to a window the size of the **active area** (109 × 65.8 mm, offset 2 mm up because the bottom bezel is wider), with the glass behind the panel and held by Z-shaped clips (8 mm step).
 - Refill holes became 13.5 × 18.5 mm rectangles and the tube grew to 135 mm, so a tube can be **pulled out through the top** to refill.
 
+![Fitting the gates and tubes into the cardboard box](media/assembly.jpg)
+
 ### 3.7 Pills jamming
 Tic Tacs sometimes stood upright in the pocket or a second pill got caught, stalling the disc. We found:
 - Pills mostly **stood up during loading**, falling 12 cm into an empty tube. Loading the tube tilted fixed most of it.
 - The tube (13.5 × 8.5 mm) was too loose for a 12 × 7 mm mint, leaving room to tumble.
 
-Software helped too. `demo_dr_simi.py` now wiggles at LOAD so the pill settles, rocks back and forth just before DROP, shakes at DROP, and holds there long enough for the pill to fall. All of these are tunable constants.
+### 3.8 Trying a pill that cannot flip (did not work)
+Our first idea was to change the pill instead of the gate. A 13.0 × 7.8 × 5.2 mm block with 0.4 mm chamfers needs 13.72 mm of room to stand up and 8.96 mm to roll onto its edge. The tube only has 13.5 and 8.5 mm, so in theory a block that goes in flat cannot turn over, like coins in a coin tube. We made 3D-printed (`plate_test_pills_36.3mf`) and laser-cut versions (5 mm acrylic, with a three-size kerf test sheet).
 
-### 3.8 Designing a pill that cannot flip
-Instead of changing the gate, we changed the pill. A 13.0 × 7.8 × 5.2 mm block with 0.4 mm chamfers needs 13.72 mm of room to stand up and 8.96 mm to roll onto its edge. The tube only has 13.5 and 8.5 mm, so once a block goes in flat it **physically cannot turn over**, like coins in a coin tube. At 5.2 mm it also fits one-per-pocket (pocket depth 5.5 mm). We made 3D-print and laser-cut versions (5 mm acrylic, with a three-size kerf test sheet).
+**Result:** the block pills did not solve the jam. They still got stuck, so we dropped them and went back to fixing the gate itself.
 
-> TODO: results with the block pills (success rate, e.g. N dispenses without a jam)
+### 3.9 Final fix: looser gates and a shaking servo
+What made the demo work was a mechanical change plus a software one:
+- **Looser assembly.** We reassembled the gates so the stack is less tight, giving the disc and the pill more room to move instead of pinching the pill.
+- **Shake code.** `demo_dr_simi.py` now wiggles the disc at LOAD so the pill settles into the pocket, rocks back and forth just before DROP, shakes at DROP so the pill falls out, and holds there long enough before returning. All of these are constants at the top of the file:
 
-### 3.9 What we would do next
+| Constant | Value | What it does |
+|---|---|---|
+| `LOAD_SHAKES` | 3 | Wiggles at LOAD |
+| `APPROACH_SHAKES` | 3 | Rocks just before DROP |
+| `DROP_SHAKES` | 3 | Wiggles at DROP |
+| `SHAKE_DEG` | 8° | Size of each wiggle |
+| `SHAKE_WAIT` | 0.12 s | Time per half-wiggle |
+| `LOAD_HOLD` / `DROP_HOLD` | 0.6 s / 1.2 s | Pause so the pill can fall in / out |
+
+### 3.10 What we would do next
 - Round tablets with a round tube and pocket, which is the most common real pill shape.
-- A pill-drop sensor (break-beam or the APDS) to confirm each dose and retry on a jam.
+- A pill-drop sensor (break-beam or the APDS-9960) to confirm each dose and retry on a jam.
 - A separate 5 V supply for the servos.
 - Plywood or acrylic box, and tubes as pharmacy-filled cartridges.
 
@@ -168,13 +220,13 @@ dr-simi/
 ├── README.md
 ├── code/
 │   ├── dr_simi_config.py     # per-servo LOAD/DROP angles, pill names, demo schedule
-│   ├── demo_dr_simi.py       # three-gate demo (menu + timed schedule)
+│   ├── demo_dr_simi.py       # three-gate demo (menu + timed schedule + shake code)
 │   ├── demo_one_gate.py      # single-gate fallback demo
 │   ├── calibrate.py          # find LOAD/DROP angles for one servo
 │   ├── servo_check_hat.py    # zero / step-by-step test for one gate
 │   ├── servo_test.py         # early GPIO version (not used with the servo driver)
 │   └── servo_check.py        # early GPIO version (not used with the servo driver)
-├── media/                    # photos and demo videos
+├── media/                    # photos and videos used in this README
 └── fabrication/
     ├── dr_simi_parts.scad    # parametric source for all printed parts (first version, see note)
     ├── *.3mf                 # Bambu Studio plates (see table below)
@@ -192,7 +244,7 @@ dr-simi/
 | `plate1_test_gate_with_tube.3mf` | First test gate | Superseded by v6 parts |
 | `plate_funnel_only.3mf` | Funnel | Inner and outer 8 mm brim, tree supports, threshold 60° |
 | `plate_funnel_tray_corners_spacers.3mf` | Tray, chute, corner blocks, spacers | |
-| `plate_test_pills_36.3mf` | Block pills | 100% infill, no brim |
+| `plate_test_pills_36.3mf` | Block pills (§3.8, not used in the end) | 100% infill, no brim |
 
 `dr_simi_parts.scad` and `stl/` are the **first version** of the parts (SG90 numbers, Tic Tac tube). The fixes from §3.2 and §3.3 (servo mount v6 with 11 mm legs, bottom plate v3 with the 21.5 mm slot, disc v2 printed recess-up) are in the `.3mf` plates above, so print gates from `plate_gates_x2_tubes_x2_v6.3mf`. The 135 mm pull-out tube and the 8 mm screen clips can be exported from the SCAD (`part = "tube"` / `part = "screen_clip"`) after setting the tube length and clip step.
 
@@ -216,7 +268,7 @@ python3 -m pip install --user --break-system-packages 'gpiod>=2.2.2,<3'
 1. Screw the servo into **C** (legs up, shaft at center, body to the right).
 2. Set **B** on C's legs: posts up, exit to the front, long slot to the right.
 3. `python3 servo_check_hat.py <ch> zero`, then press the horn onto the shaft (hub down) and the disc onto the horn (recess down, pocket on the left, under the tube). Screw it in with the smallest servo screw.
-4. Set **A** on B's posts (socket up, opening on the left), then four M3×30 through all layers.
+4. Set **A** on B's posts (socket up, opening on the left), then four M3×30 through all layers. **Do not overtighten:** the disc must turn freely and the pill needs room to move (§3.9).
 5. Insert the tube (viewing slit to the front).
 6. `python3 calibrate.py <ch>`: record LOAD and DROP and paste the printed line into `dr_simi_config.py`.
 7. Hang the funnel under the gate shelf on the two 19 mm standoffs; put the tray under its spout.
@@ -226,7 +278,7 @@ python3 -m pip install --user --break-system-packages 'gpiod>=2.2.2,<3'
 cd ~/dr-simi/code
 python3 demo_dr_simi.py
 ```
-`0`/`1`/`2` dispense one pill, `1x3` dispenses three from gate 1, `s` runs the schedule, `z` returns all gates to LOAD, `q` quits. Pill names and the schedule live in `dr_simi_config.py`.
+`0`/`1`/`2` dispense one pill, `1x3` dispenses three from gate 1, `s` runs the schedule, `z` returns all gates to LOAD, `q` quits. Pill names and the schedule live in `dr_simi_config.py`. If pills still stick, raise `DROP_SHAKES` or `SHAKE_DEG` in `demo_dr_simi.py`.
 
 ---
 
@@ -234,10 +286,21 @@ python3 demo_dr_simi.py
 
 Click a picture to open the video (GitHub plays it in the browser).
 
-**Screen UI at dose time** (51 s): the dose reminder, camera check and snooze.
+### Final demo session, Dec 7
 
-[![Screen UI video](media/demo_screen_ui_thumb.jpg)](media/demo_screen_ui.mp4)
+| Screen UI at dose time (51 s) | User testing (42 s) |
+|---|---|
+| [![Screen UI video](media/demo_screen_ui_thumb.jpg)](media/demo_screen_ui.mp4) | [![User testing video](media/demo_user_testing_thumb.jpg)](media/demo_user_testing.mp4) |
+| Dose reminder, camera check and snooze | Classmates walking up and using Dr. Simi |
 
-**User testing at the final demo session** (42 s): classmates using Dr. Simi.
+| Taking the pill from the tray (26 s) | Using the touchscreen (53 s) |
+|---|---|
+| [![A user picks up the dispensed pill](media/demo_take_pill_thumb.jpg)](media/demo_take_pill.mp4) | [![A user taps the touchscreen](media/demo_touchscreen_thumb.jpg)](media/demo_touchscreen.mp4) |
+| A user takes the dispensed pill from the tray | A user follows the on-screen prompt |
 
-[![User testing video](media/demo_user_testing_thumb.jpg)](media/demo_user_testing.mp4)
+### Mechanism testing
+
+| First gate test, Nov 30 (7 s) |
+|---|
+| [![First gate turning under code](media/first_gate_test_thumb.jpg)](media/first_gate_test.mp4) |
+| The first assembled gate turning between LOAD and DROP |
